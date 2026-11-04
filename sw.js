@@ -1,9 +1,10 @@
 // Cambia la versión al modificar archivos para que los móviles descarguen la nueva versión
-const CACHE = 'randomit-v25';
+const CACHE = 'randomit-v26';
 const ASSETS = [
   './',
   'index.html',
   'styles.css',
+  'boot.js',
   'schedule.js',
   'app.js',
   'manifest.webmanifest',

@@ -2,7 +2,7 @@
 
 *by OmT Finance*
 
-Versión **1.6.0** (se muestra en la pantalla de inicio). Las correcciones y ajustes suben el último número (1.0.1); las novedades, el del medio (1.1.0).
+Versión **1.6.1** (se muestra en la pantalla de inicio). Las correcciones y ajustes suben el último número (1.0.1); las novedades, el del medio (1.1.0).
 
 App web instalable (PWA) que genera combinaciones aleatorias para los sorteos de Loterías y Apuestas del Estado.
 
@@ -41,6 +41,12 @@ Funcionamiento (mismo diseño que TaskCTRL): la app sube a `api/push` solo las h
 1. **Upstash Redis** conectado al proyecto en Vercel (Storage). Puede ser la misma base de datos que las otras apps: las claves de RandomIt empiezan por `rit:`. Las claves VAPID se crean solas. `GET /api/push` debe responder `configured: true`.
 2. Un **cron** (cron-job.org) que llame cada 5 minutos a `https://randomit-seven.vercel.app/api/push?run`.
 3. En iPhone/iPad, la app añadida a la pantalla de inicio (iOS 16.4 o posterior).
+
+## Seguridad
+
+- **En el dispositivo**: los ajustes (visualización y avisos) están en `localStorage` e IndexedDB del navegador. Las combinaciones no se guardan.
+- **Avisos**: el servidor solo conoce las horas a las que toca avisar, no los juegos elegidos (ver «Avisos»).
+- **Política de seguridad (CSP) y cabeceras** en `vercel.json`, como en UnderCTRL: solo se ejecuta código de la propia app (nada en línea: lo que iba en `index.html` está en `boot.js`), solo se conecta a su propio servidor, no se puede incrustar en otra web (`frame-ancestors 'none'`), `nosniff` y `no-referrer`.
 
 ## Instalar en el móvil
 
