@@ -2,7 +2,7 @@
 
 *by OmT Finance*
 
-Versión **1.6.2** (se muestra en la pantalla de inicio). Las correcciones y ajustes suben el último número (1.0.1); las novedades, el del medio (1.1.0).
+Versión **2.0.0** (se muestra en la pantalla de inicio). Las correcciones y ajustes suben el último número (1.0.1); las novedades, el del medio (1.1.0).
 
 App web instalable (PWA) que genera combinaciones aleatorias para los sorteos de Loterías y Apuestas del Estado.
 
@@ -20,7 +20,7 @@ App web instalable (PWA) que genera combinaciones aleatorias para los sorteos de
 - Los números salen del generador criptográfico del navegador (`crypto.getRandomValues`), sin sesgo, y se muestran ordenados.
 - Si el sistema tiene activado «Reducir movimiento», el resultado aparece sin animación.
 
-En el menú ⋯ están las **opciones de visualización**: modo oscuro, claro o automático y cuatro fondos (Amatista, Rubí, Turquesa y Oro). Se guardan en el propio dispositivo (`localStorage`).
+En el menú ⋯ están las **opciones de visualización**: estilo Apple (por defecto, fondo liso y colores del sistema) u OmT, modo oscuro, claro o automático y, con el estilo OmT, cuatro fondos (Amatista, Rubí, Turquesa y Oro). Se guardan en el propio dispositivo (`localStorage`).
 
 ## Avisos
 

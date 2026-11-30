@@ -57,10 +57,10 @@
 }
 
 /* Fondos (4 gamas): colores de las manchas en RGB */
-:root, :root[data-wall="amatista"] { --c1: 167 139 250; --c2: 240 171 252; --c3: 192 132 252; --c4: 109 40 217; }
-:root[data-wall="rubi"] { --c1: 244 63 94;  --c2: 251 113 133; --c3: 236 72 153; --c4: 190 18 60; }
-:root[data-wall="turquesa"] { --c1: 45 212 191; --c2: 103 232 249; --c3: 20 184 166; --c4: 8 145 178; }
-:root[data-wall="oro"] { --c1: 251 191 36; --c2: 253 230 138; --c3: 245 158 11; --c4: 180 83 9; }
+:root, :root[data-wall="amatista"] { --c1: 168 85 247; --c2: 236 72 153; --c3: 99 102 241; --c4: 192 38 211; }
+:root[data-wall="rubi"] { --c1: 244 63 94; --c2: 249 115 22; --c3: 225 29 72; --c4: 236 72 153; }
+:root[data-wall="turquesa"] { --c1: 20 184 166; --c2: 14 165 233; --c3: 6 182 212; --c4: 34 197 94; }
+:root[data-wall="oro"] { --c1: 245 158 11; --c2: 250 204 21; --c3: 249 115 22; --c4: 234 88 12; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -127,7 +127,9 @@ button:disabled { cursor: default; }
 }
 .sp-main { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .logo-slot { display: inline-flex; }
-.logo-mark { filter: drop-shadow(0 0 18px rgba(181, 124, 255, .35)); }
+.logo-mark { filter: drop-shadow(0 6px 18px rgba(191, 90, 242, .35)); }
+.splash .logo-tile { transform-origin: 60px 60px; opacity: 0; animation: logo-tile-in .45s cubic-bezier(.2, 1.3, .4, 1) forwards; }
+@keyframes logo-tile-in { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
 .wordmark { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .wm-name {
   font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
@@ -151,17 +153,17 @@ body.booting .app { opacity: 0; visibility: hidden; }
 
 /* Sin botón Entrar: el logo aparece (el arco se dibuja), se mantiene un instante y la pantalla
    de inicio se vuelve cristal translúcido que deja ver los chats mientras se desvanece. */
-.splash .logo-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sp-arc 1s .12s cubic-bezier(.4, 0, .2, 1) forwards; }
-.splash .logo-dot { opacity: 0; animation: fade-to-1 .25s 1.05s ease forwards; }
-.splash .wordmark { animation: sp-word-in .65s .18s cubic-bezier(.2, .7, .2, 1) both; }
-.splash .sp-version { animation: fade-in .4s .2s ease both; }
+.splash .logo-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sp-arc .5s .2s cubic-bezier(.5, 0, .3, 1) forwards; }
+.splash .logo-dot { opacity: 0; animation: fade-to-1 .2s .68s ease forwards; }
+.splash .wordmark { animation: sp-word-in .4s .08s cubic-bezier(.2, .7, .2, 1) both; }
+.splash .sp-version { animation: fade-in .3s .1s ease both; }
 
 /* La app solo se funde; el leve zoom va en la lista. Un transform en .app haría que la barra fija
    del botón «Nuevo chat» se colocara respecto a la app (pegada a los chats) y saltara al terminar. */
-body.entering .app { visibility: visible; animation: fade-in-app 1.1s ease forwards; }
-body.entering .app main { animation: app-in 1.1s ease forwards; }
-body.entering .splash { animation: splash-glass 1.2s ease forwards; pointer-events: none; }
-body.entering .sp-main { animation: splash-content .6s ease forwards; }
+body.entering .app { visibility: visible; animation: fade-in-app .6s ease forwards; }
+body.entering .app main { animation: app-in .6s ease forwards; }
+body.entering .splash { animation: splash-glass .7s ease forwards; pointer-events: none; }
+body.entering .sp-main { animation: splash-content .35s ease forwards; }
 
 @keyframes sp-arc { to { stroke-dashoffset: 0; } }
 @keyframes fade-to-1 { to { opacity: 1; } }
@@ -635,7 +637,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   body.entering .app, body.entering .app main, body.entering .splash, body.entering .sp-main,
-  .splash .logo-mark, .splash .logo-arc, .splash .logo-dot, .splash .wordmark, .splash .sp-version { animation-duration: .01s; animation-delay: 0s; }
+  .splash .logo-mark, .splash .logo-tile, .splash .logo-arc, .splash .logo-dot, .splash .wordmark, .splash .sp-version { animation-duration: .01s; animation-delay: 0s; }
   .ball, .drum * { animation: none !important; }
 }
 
@@ -744,3 +746,62 @@ main {
 .info-sheet p { margin: 0; line-height: 1.45; }
 .info-sheet .sheet-title { margin: 0; }
 .info-actions { display: flex; justify-content: center; width: 100%; margin-top: 6px; }
+
+/* ---------- Estilo Apple (por defecto; el estilo OmT de siempre queda como opción) ----------
+   Como en UnderCTRL, PayCTRL y Up to 40%: fondo liso, tarjetas sin borde, letra del sistema
+   (redondeada en los números), iconos blancos en cuadrados de color y colores del sistema. */
+:root[data-ui="apple"] {
+  --bg: #000; --surface: #1c1c1e; --surface-2: #2c2c2e; --surface-solid: #1c1c1e;
+  --text: #fff; --muted: rgba(235,235,245,.6); --line: rgba(84,84,88,.65);
+  --accent: #bf5af2; --gold: #ffd60a; --radius: 12px; --grad: #bf5af2; --grad-strong: #bf5af2;
+  --euro: #0a84ff; --dreams: #64d2ff; --primi: #30d158; --gordo: #ff9f0a; --bono: #ff375f; --quini: #ffd60a; }
+:root[data-ui="apple"][data-theme="light"] {
+  --bg: #f2f2f7; --surface: #fff; --surface-2: #e5e5ea; --surface-solid: #fff;
+  --text: #000; --muted: rgba(60,60,67,.6); --line: rgba(60,60,67,.29);
+  --accent: #af52de; --gold: #ff9500; --grad: #af52de; --grad-strong: #af52de;
+  --euro: #007aff; --dreams: #32ade6; --primi: #34c759; --gordo: #ff9500; --bono: #ff2d55; --quini: #ffcc00; }
+:root[data-ui="apple"], :root[data-ui="apple"] body { background: var(--bg) !important; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; letter-spacing: -0.01em; }
+:root[data-ui="apple"] body::before, :root[data-ui="apple"] body::after { display: none !important; }
+:root[data-ui="apple"] .topbar::before { background: color-mix(in srgb, var(--bg) 80%, transparent) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--line); }
+:root[data-ui="apple"] .brand { font-weight: 700 !important; font-size: 26px !important; }
+:root[data-ui="apple"] .brand b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent); font-weight: 700; }
+:root[data-ui="apple"] .wm-name { font-weight: 700; letter-spacing: -0.02em; }
+:root[data-ui="apple"] .wm-name b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent); font-weight: 700; }
+:root[data-ui="apple"] .icon-btn { border: 0 !important; background: var(--surface) !important; color: var(--accent); }
+:root[data-ui="apple"] .icon-btn svg { stroke-width: 1.8; }
+:root[data-ui="apple"] .label, :root[data-ui="apple"] .opt-label { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 400 !important; color: var(--muted); }
+:root[data-ui="apple"] .intro-text { font-weight: 400; font-size: 15px; }
+/* Juegos: lista agrupada, icono blanco en un cuadrado de color */
+:root[data-ui="apple"] .game { border: 0; background: var(--surface); border-radius: var(--radius); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-ui="apple"] .game::before { display: none; }
+:root[data-ui="apple"] .game:active { transform: scale(.98); background: var(--surface-2); }
+:root[data-ui="apple"] .game-icon { border: 0; border-radius: 11px; background: var(--c); color: #fff; }
+:root[data-ui="apple"] .game-icon svg { stroke-width: 1.9; }
+:root[data-ui="apple"] .game-name { font-weight: 600; letter-spacing: -0.02em; }
+/* Hojas, menú y botones */
+:root[data-ui="apple"] .sheet, :root[data-ui="apple"] .menu { border: 0; background: var(--surface-solid); }
+:root[data-ui="apple"] .sheet { border-radius: 14px 14px 0 0; }
+:root[data-ui="apple"] .sheet-backdrop.center .sheet { border-radius: 14px; }
+:root[data-ui="apple"] .sheet-title { font-weight: 600; font-size: 19px; }
+:root[data-ui="apple"] .menu { border-radius: 13px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+:root[data-ui="apple"] .menu-item svg { color: var(--accent); }
+:root[data-ui="apple"] .done-btn { background: var(--accent); color: #fff; border-radius: 999px; font-weight: 600; }
+:root[data-ui="apple"] .ghost-btn { border: 0; background: var(--surface-2); color: var(--accent); font-weight: 600; }
+:root[data-ui="apple"] .seg { background: color-mix(in srgb, var(--muted) 24%, transparent); border: 0; border-radius: 9px; padding: 2px; }
+:root[data-ui="apple"] .seg button { border-radius: 7px; color: var(--text); }
+:root[data-ui="apple"] .seg button.on { background: var(--surface-2); color: var(--text); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); }
+:root[data-ui="apple"][data-theme="light"] .seg button.on { background: #fff; }
+:root[data-ui="apple"] .toast { border: 0; }
+/* Sorteo: bolas con el color del sistema de cada juego y números redondeados */
+:root[data-ui="apple"] .ball { font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-weight: 500; }
+:root[data-ui="apple"] .ball.locked { font-weight: 600; box-shadow: none; }
+:root[data-ui="apple"] .q-cell { border: 0; background: var(--surface-2); font-family: ui-rounded, -apple-system, sans-serif; }
+:root[data-ui="apple"] .q-row.locked .q-cell.hot { border: 0; background: var(--c); color: #fff; }
+:root[data-ui="apple"] .pleno { border-top: .5px solid var(--line); }
+/* Avisos, información e instalación */
+:root[data-ui="apple"] .notif-status { border: 0; background: var(--surface-2); }
+:root[data-ui="apple"] .notif-game { border: 0; background: var(--surface-2); }
+:root[data-ui="apple"] .notif-game.on { background: var(--surface-2); }
+:root[data-ui="apple"] .ng-icon { border: 0; border-radius: 8px; background: var(--c); color: #fff; }
+:root[data-ui="apple"] .install-steps li, :root[data-ui="apple"] .step-icon { border: 0; background: var(--surface-2); }
+:root[data-ui="apple"] .info-sheet, :root[data-ui="apple"] .install-sheet { border: 0; }

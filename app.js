@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión de la app (se ve en la pantalla de inicio). Arreglos y ajustes: 1.0.x; novedades: 1.x.0.
-const APP_VERSION = '1.6.2';
+const APP_VERSION = '2.0.0';
 // Uso de la app en Vercel Analytics: es una sola página, así que cada función se cuenta como una
 // página virtual. Solo se envía el nombre de la función, nunca datos de la app.
 const track = (path) => { try { window.va?.('pageview', { path }); } catch (_) { /* sin analítica */ } };
@@ -64,27 +64,31 @@ const ICONS = {
 const icon = (name, size = 22) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-// Logo de RandomIt: anillo fino, anillo discontinuo, arco y un dado de líneas finas
+// Logo de RandomIt: el icono de la app, un dado y un arco de 240° en blanco sobre un cuadrado redondeado
+// con degradado violeta (como los iconos nuevos de UnderCTRL, PayCTRL y Up to 40%). En la entrada el
+// cuadrado aparece, el arco se dibuja y sale el punto (logo-tile, logo-arc y logo-dot, animadas en .splash).
 let logoCount = 0;
 function logoSVG(size) {
   const id = `rit-g${logoCount++}`;
   return `
     <svg class="logo-mark" viewBox="0 0 120 120" width="${size}" height="${size}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <defs>
-        <linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#7c4dff"/><stop offset=".55" stop-color="#b57cff"/><stop offset="1" stop-color="#f0b8ff"/>
+        <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e48cff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#6e5cf6"/>
+        </linearGradient>
+        <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <circle cx="60" cy="60" r="52" stroke="url(#${id})" stroke-width="1.2" opacity=".55"/>
-      <circle cx="60" cy="60" r="42" stroke="url(#${id})" stroke-width=".8" stroke-dasharray="2 5" opacity=".6"/>
-      <path class="logo-arc" pathLength="1" d="M60 8 A52 52 0 1 1 14.97 86" stroke="url(#${id})" stroke-width="3"/>
-      <circle class="logo-dot" cx="14.97" cy="86" r="3" fill="#ffd36b" stroke="none"/>
+      <g class="logo-tile">
+        <rect width="120" height="120" rx="26.9" fill="url(#${id})"/>
+        <rect width="120" height="120" rx="26.9" fill="url(#${id}s)"/>
+      </g>
+      <path class="logo-arc" pathLength="1" d="M60 16 A44 44 0 1 1 21.9 82" stroke="#fff" stroke-width="6.5"/>
+      <circle class="logo-dot" cx="21.9" cy="82" r="5" fill="#fff" stroke="none"/>
       <g transform="rotate(-12 60 60)">
-        <rect x="40" y="40" width="40" height="40" rx="9" stroke="url(#${id})" stroke-width="1.8"/>
-        <g fill="url(#${id})">
-          <circle cx="50" cy="50" r="3"/><circle cx="70" cy="50" r="3"/><circle cx="60" cy="60" r="3"/>
-          <circle cx="50" cy="70" r="3"/><circle cx="70" cy="70" r="3"/>
-        </g>
+        <rect x="43" y="43" width="34" height="34" rx="8" stroke="#fff" stroke-width="5"/>
+        <g fill="#fff"><circle cx="52" cy="52" r="3.4"/><circle cx="68" cy="52" r="3.4"/><circle cx="60" cy="60" r="3.4"/><circle cx="52" cy="68" r="3.4"/><circle cx="68" cy="68" r="3.4"/></g>
       </g>
     </svg>`;
 }
@@ -366,20 +370,23 @@ function openInfoSheet() {
 // ---------- Opciones de visualización (modo y fondo) ----------
 
 const WALLS = {
-  amatista: { name: 'Amatista', c: ['167 139 250', '240 171 252', '192 132 252', '109 40 217'] },
-  rubi: { name: 'Rubí', c: ['244 63 94', '251 113 133', '236 72 153', '190 18 60'] },
-  turquesa: { name: 'Turquesa', c: ['45 212 191', '103 232 249', '20 184 166', '8 145 178'] },
-  oro: { name: 'Oro', c: ['251 191 36', '253 230 138', '245 158 11', '180 83 9'] },
+  amatista: { name: 'Amatista', c: ['168 85 247', '236 72 153', '99 102 241', '192 38 211'] },
+  rubi: { name: 'Rubí', c: ['244 63 94', '249 115 22', '225 29 72', '236 72 153'] },
+  turquesa: { name: 'Turquesa', c: ['20 184 166', '14 165 233', '6 182 212', '34 197 94'] },
+  oro: { name: 'Oro', c: ['245 158 11', '250 204 21', '249 115 22', '234 88 12'] },
 };
 const lightQuery = matchMedia('(prefers-color-scheme: light)');
-let display = { theme: 'auto', wall: 'amatista', ...load(DISPLAY_KEY, {}) };
+// Estilo: 'apple' (por defecto, como las apps de Apple) u 'omt' (el de siempre, con los fondos de color)
+let display = { theme: 'auto', wall: 'amatista', ui: 'apple', ...load(DISPLAY_KEY, {}) };
 if (!WALLS[display.wall]) display.wall = 'amatista';
 
 function applyDisplay() {
   const light = display.theme === 'light' || (display.theme === 'auto' && lightQuery.matches);
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
   document.documentElement.dataset.wall = display.wall;
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', light ? '#f6f1fc' : '#100a1f');
+  const apple = display.ui !== 'omt';
+  document.documentElement.dataset.ui = apple ? 'apple' : 'omt';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', apple ? (light ? '#f2f2f7' : '#000000') : light ? '#f6f1fc' : '#100a1f');
 }
 lightQuery.addEventListener('change', () => { if (display.theme === 'auto') applyDisplay(); });
 
@@ -410,15 +417,27 @@ function openDisplaySheet() {
             `<button type="button" data-theme-opt="${v}" class="${display.theme === v ? 'on' : ''}" aria-pressed="${display.theme === v}">${l}</button>`).join('')}
         </div>
         <p class="muted small">${display.theme === 'auto' ? 'Sigue el modo claro u oscuro del sistema.' : '&nbsp;'}</p>
-        <p class="opt-label">Fondo</p>
+        <p class="opt-label">Estilo</p>
+        <div class="seg" role="group" aria-label="Estilo">
+          ${[['apple', 'Apple'], ['omt', 'OmT']].map(([v, l]) =>
+            `<button type="button" data-ui-opt="${v}" class="${(display.ui === 'omt' ? 'omt' : 'apple') === v ? 'on' : ''}" aria-pressed="${(display.ui === 'omt' ? 'omt' : 'apple') === v}">${l}</button>`).join('')}
+        </div>
+        <p class="muted small">${display.ui === 'omt' ? 'El estilo de siempre, con fondos de color.' : 'Como las apps de Apple: fondo liso, tarjetas sin borde y colores del sistema.'}</p>
+        ${display.ui === 'omt' ? `<p class="opt-label">Fondo</p>
         <div class="walls">
           ${Object.entries(WALLS).map(([k, w]) =>
             `<button type="button" class="wall ${display.wall === k ? 'on' : ''}" data-wall-opt="${k}" style="background:${wallPreview(k)}" aria-pressed="${display.wall === k}">${w.name}</button>`).join('')}
-        </div>
+        </div>` : ''}
         <div class="body-actions"><button class="done-btn" type="button">Listo</button></div>
       </div>`;
     back.querySelectorAll('[data-theme-opt]').forEach((b) => b.addEventListener('click', () => {
       display.theme = b.dataset.themeOpt;
+      save(DISPLAY_KEY, display);
+      applyDisplay();
+      draw();
+    }));
+    back.querySelectorAll('[data-ui-opt]').forEach((b) => b.addEventListener('click', () => {
+      display.ui = b.dataset.uiOpt;
       save(DISPLAY_KEY, display);
       applyDisplay();
       draw();
@@ -649,8 +668,9 @@ async function initNotifications() {
 
 // Sin botón Entrar: el logo aparece (el arco se dibuja), se ve un instante y se pasa sola a la app
 // con la transición de cristal, como en ChatCTRL.
-const SPLASH_HOLD_MS = 1700;
-const SPLASH_OUT_MS = 1200;
+// Entrada: el logo se dibuja (≈0,95 s) y se pasa a la app con la transición de cristal
+const SPLASH_HOLD_MS = 950;
+const SPLASH_OUT_MS = 700;
 function enterApp() {
   const body = document.body;
   if (!$('splash') || body.classList.contains('entering')) return;
