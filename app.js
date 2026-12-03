@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión de la app (se ve en la pantalla de inicio). Arreglos y ajustes: 1.0.x; novedades: 1.x.0.
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.0.1';
 // Uso de la app en Vercel Analytics: es una sola página, así que cada función se cuenta como una
 // página virtual. Solo se envía el nombre de la función, nunca datos de la app.
 const track = (path) => { try { window.va?.('pageview', { path }); } catch (_) { /* sin analítica */ } };
@@ -64,16 +64,17 @@ const ICONS = {
 const icon = (name, size = 22) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-// Logo de RandomIt: el icono de la app, un dado y un arco de 240° en blanco sobre un cuadrado redondeado
-// con degradado violeta (como los iconos nuevos de UnderCTRL, PayCTRL y Up to 40%). En la entrada el
-// cuadrado aparece, el arco se dibuja y sale el punto (logo-tile, logo-arc y logo-dot, animadas en .splash).
+// Logo de RandomIt: el icono de la app, dos dados blancos sobre un cuadrado redondeado con degradado violeta
+// (como los iconos nuevos de UnderCTRL, PayCTRL y Up to 40%). El dado de delante se rellena con el mismo
+// degradado que el fondo para tapar el de detrás. En la entrada aparece el cuadrado y caen los dos dados
+// (clases logo-tile, logo-die2 y logo-die1, animadas solo en .splash).
 let logoCount = 0;
 function logoSVG(size) {
   const id = `rit-g${logoCount++}`;
   return `
-    <svg class="logo-mark" viewBox="0 0 120 120" width="${size}" height="${size}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="logo-mark" viewBox="0 0 120 120" width="${size}" height="${size}" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <defs>
-        <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120">
           <stop offset="0" stop-color="#e48cff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#6e5cf6"/>
         </linearGradient>
         <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1">
@@ -81,15 +82,17 @@ function logoSVG(size) {
         </linearGradient>
       </defs>
       <g class="logo-tile">
-        <rect width="120" height="120" rx="26.9" fill="url(#${id})"/>
-        <rect width="120" height="120" rx="26.9" fill="url(#${id}s)"/>
+        <rect width="120" height="120" rx="26.9" fill="url(#${id})" stroke="none"/>
+        <rect width="120" height="120" rx="26.9" fill="url(#${id}s)" stroke="none"/>
       </g>
-      <path class="logo-arc" pathLength="1" d="M60 16 A44 44 0 1 1 21.9 82" stroke="#fff" stroke-width="6.5"/>
-      <circle class="logo-dot" cx="21.9" cy="82" r="5" fill="#fff" stroke="none"/>
-      <g transform="rotate(-12 60 60)">
-        <rect x="43" y="43" width="34" height="34" rx="8" stroke="#fff" stroke-width="5"/>
-        <g fill="#fff"><circle cx="52" cy="52" r="3.4"/><circle cx="68" cy="52" r="3.4"/><circle cx="60" cy="60" r="3.4"/><circle cx="52" cy="68" r="3.4"/><circle cx="68" cy="68" r="3.4"/></g>
-      </g>
+      <g class="logo-die2"><g transform="rotate(14 76 46)">
+        <rect x="56" y="26" width="40" height="40" rx="10" fill="#fff" fill-opacity=".28" stroke-width="5"/>
+        <g fill="#fff" stroke="none"><circle cx="66" cy="36" r="3.8"/><circle cx="76" cy="46" r="3.8"/><circle cx="86" cy="56" r="3.8"/></g>
+      </g></g>
+      <g class="logo-die1"><g transform="rotate(-12 50 72)">
+        <rect x="27" y="49" width="46" height="46" rx="11" fill="url(#${id})" stroke-width="5.5"/>
+        <g fill="#fff" stroke="none"><circle cx="39" cy="61" r="4.2"/><circle cx="61" cy="61" r="4.2"/><circle cx="50" cy="72" r="4.2"/><circle cx="39" cy="83" r="4.2"/><circle cx="61" cy="83" r="4.2"/></g>
+      </g></g>
     </svg>`;
 }
 document.querySelectorAll('[data-logo]').forEach((el) => { el.innerHTML = logoSVG(Number(el.dataset.logo)); });
@@ -668,7 +671,7 @@ async function initNotifications() {
 
 // Sin botón Entrar: el logo aparece (el arco se dibuja), se ve un instante y se pasa sola a la app
 // con la transición de cristal, como en ChatCTRL.
-// Entrada: el logo se dibuja (≈0,95 s) y se pasa a la app con la transición de cristal
+// Entrada: caen los dados del logo (≈0,8 s) y se pasa a la app con la transición de cristal
 const SPLASH_HOLD_MS = 950;
 const SPLASH_OUT_MS = 700;
 function enterApp() {
