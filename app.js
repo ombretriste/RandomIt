@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión de la app (se ve en la pantalla de inicio). Arreglos y ajustes: 1.0.x; novedades: 1.x.0.
-const APP_VERSION = '2.0.1';
+const APP_VERSION = '2.0.2';
 // Uso de la app en Vercel Analytics: es una sola página, así que cada función se cuenta como una
 // página virtual. Solo se envía el nombre de la función, nunca datos de la app.
 const track = (path) => { try { window.va?.('pageview', { path }); } catch (_) { /* sin analítica */ } };
@@ -171,13 +171,28 @@ function closeSheet() {
   document.querySelector('.sheet-backdrop')?.remove();
 }
 
+// Bombo con el estilo de los iconos de la app: cuadrado redondeado con el color del juego en degradado
+// y, en blanco, la jaula (gira), las bolas (saltan) y el soporte. El color sale de --c (.draw-sheet.<juego>).
 const DRUM = `
-  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
-    <g class="ring-b"><circle cx="50" cy="50" r="46" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/></g>
-    <g class="ring-a"><circle cx="50" cy="50" r="38" stroke-width="1.2" opacity=".5"/><path d="M50 12 A38 38 0 0 1 86 62" stroke-width="2.4"/></g>
-    <g class="mix" stroke-width="1.2">
-      <circle cx="50" cy="34" r="6"/><circle cx="64" cy="46" r="6"/><circle cx="60" cy="63" r="6"/>
-      <circle cx="42" cy="64" r="6"/><circle cx="35" cy="47" r="6"/><circle cx="50" cy="50" r="4.5" fill="currentColor" opacity=".35"/>
+  <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <linearGradient id="drum-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" class="drum-c1"/><stop offset=".55" class="drum-c2"/><stop offset="1" class="drum-c3"/>
+      </linearGradient>
+      <linearGradient id="drum-sh" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="100" height="100" rx="22.4" fill="url(#drum-bg)" stroke="none"/>
+    <rect width="100" height="100" rx="22.4" fill="url(#drum-sh)" stroke="none"/>
+    <path d="M50 75 V84 M38 84 H62" stroke-width="4.5"/>
+    <circle cx="50" cy="46" r="29" stroke-width="4.5"/>
+    <g class="cage" stroke-width="2.6" opacity=".6">
+      <ellipse cx="50" cy="46" rx="12" ry="29"/><path d="M21 46 H79"/>
+    </g>
+    <g class="mix" fill="#fff" stroke="none">
+      <circle cx="43" cy="38" r="4.6"/><circle cx="57" cy="36" r="4.6"/><circle cx="50" cy="50" r="4.6"/>
+      <circle cx="39" cy="53" r="4.6"/><circle cx="61" cy="52" r="4.6"/>
     </g>
   </svg>`;
 

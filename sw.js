@@ -1,5 +1,5 @@
 // Cambia la versión al modificar archivos para que los móviles descarguen la nueva versión
-const CACHE = 'randomit-v29';
+const CACHE = 'randomit-v30';
 const ASSETS = [
   './',
   'index.html',

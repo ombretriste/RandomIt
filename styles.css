@@ -459,17 +459,20 @@ main {
 .draw-status { min-height: 1.3em; }
 
 /* Bombo: aros finos que giran y bolitas que bailan dentro */
-.drum { width: 92px; height: 92px; color: var(--c); }
+.drum { width: 84px; height: 84px; filter: drop-shadow(0 6px 16px color-mix(in srgb, var(--c) 40%, transparent)); }
 .drum svg { width: 100%; height: 100%; overflow: visible; }
-.drum .ring-a, .drum .ring-b, .drum .mix { transform-origin: 50px 50px; transform-box: view-box; }
-.drum .ring-b { animation: spin 3.2s linear infinite reverse; }
-.drum .ring-a { animation: spin 1.4s linear infinite; }
-.drum .mix { animation: spin .9s linear infinite; }
-.drum .mix circle { animation: bounce .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-.drum .mix circle:nth-child(2n) { animation-duration: .38s; animation-delay: -.2s; }
-.drum .mix circle:nth-child(3n) { animation-duration: .52s; animation-delay: -.1s; }
-.drum.stopped .ring-a, .drum.stopped .ring-b, .drum.stopped .mix, .drum.stopped .mix circle { animation-play-state: paused; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.drum .drum-c1 { stop-color: color-mix(in srgb, var(--c) 85%, #fff); }
+.drum .drum-c2 { stop-color: color-mix(in srgb, var(--c) 88%, #000); }
+.drum .drum-c3 { stop-color: color-mix(in srgb, var(--c) 62%, #000); }
+/* El amarillo de La Quiniela, más tostado: si no, el blanco apenas se ve */
+.draw-sheet.quiniela .drum { --c: color-mix(in srgb, var(--quini) 75%, #ff6a00); }
+/* La jaula gira sobre su eje vertical (el meridiano se estrecha y ensancha) y las bolas saltan */
+.drum .cage { transform-origin: 50px 46px; transform-box: view-box; animation: cage-spin .8s linear infinite; }
+.drum .mix circle { transform-box: fill-box; transform-origin: center; animation: bounce .42s ease-in-out infinite alternate; }
+.drum .mix circle:nth-child(2n) { animation-duration: .34s; animation-delay: -.2s; }
+.drum .mix circle:nth-child(3n) { animation-duration: .5s; animation-delay: -.1s; }
+.drum.stopped .cage, .drum.stopped .mix circle { animation-play-state: paused; }
+@keyframes cage-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
 @keyframes bounce { from { transform: translate(-3px, 4px); } to { transform: translate(3px, -5px); } }
 
 .draw-group { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; }
